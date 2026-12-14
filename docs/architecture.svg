@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 440" width="1080" height="440">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Pure White Canvas -->
+  <rect width="1080" height="440" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.3">Bilingual RAG Eval Bench — System Architecture</text>
+  <text x="36" y="64" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">Privacy-First Arabic &amp; English Hybrid RAG · Saudi PDPL · UAE PDPL · Qatar PDPPL · SDAIA · EU/UK GDPR · HIPAA</text>
+  <line x1="36" y1="78" x2="1044" y2="78" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Step 1: Input Query -->
+  <g filter="url(#cardShadow)">
+    <rect x="36" y="112" width="146" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+    <rect x="36" y="112" width="146" height="24" rx="10" fill="#f1f5f9"/>
+    <rect x="36" y="126" width="146" height="10" fill="#f1f5f9"/>
+    <text x="109" y="128" text-anchor="middle" fill="#475569" font-family="Segoe UI, Inter, Arial" font-size="10.5" font-weight="700">1. INPUT</text>
+    <text x="109" y="156" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial" font-size="13.5" font-weight="700">Bilingual Query</text>
+    <text x="109" y="176" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial" font-size="11">Arabic · English</text>
+    <text x="109" y="192" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial" font-size="11">Code-Switched</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="182" y1="160" x2="212" y2="160" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+  <!-- Step 2: PII Guardrail -->
+  <g filter="url(#cardShadow)">
+    <rect x="218" y="112" width="168" height="96" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.6"/>
+    <rect x="218" y="112" width="168" height="24" rx="10" fill="#fffbeb"/>
+    <rect x="218" y="126" width="168" height="10" fill="#fffbeb"/>
+    <text x="302" y="128" text-anchor="middle" fill="#b45309" font-family="Segoe UI, Inter, Arial" font-size="10.5" font-weight="700">2. PRIVACY GUARD</text>
+    <text x="302" y="156" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial" font-size="13.5" font-weight="700">Cloakix PII Mask</text>
+    <text x="302" y="176" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial" font-size="11">Saudi ID · IBAN · MRN</text>
+    <text x="302" y="192" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial" font-size="11">On-Prem · Zero Telemetry</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="386" y1="160" x2="416" y2="160" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+  <!-- Step 3: Hybrid Retrieval Container -->
+  <g filter="url(#cardShadow)">
+    <rect x="422" y="94" width="228" height="148" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="536" y="114" text-anchor="middle" fill="#1d4ed8" font-family="Segoe UI, Inter, Arial" font-size="10.5" font-weight="800">3. HYBRID RETRIEVAL (QDRANT RRF)</text>
+
+    <rect x="436" y="124" width="200" height="48" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+    <text x="536" y="144" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial" font-size="12.5" font-weight="700">Dense Semantic (BGE-M3)</text>
+    <text x="536" y="161" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial" font-size="10.5">Multilingual Vector Embeddings</text>
+
+    <rect x="436" y="182" width="200" height="48" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+    <text x="536" y="202" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial" font-size="12.5" font-weight="700">Arabic-Normalized BM25</text>
+    <text x="536" y="219" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial" font-size="10.5">Tashkeel · Arabic Digits · Clitics</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="650" y1="160" x2="680" y2="160" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+  <!-- Step 4: Reranker + Refusal Gate -->
+  <g filter="url(#cardShadow)">
+    <rect x="686" y="102" width="182" height="116" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect x="686" y="102" width="182" height="24" rx="10" fill="#f5f3ff"/>
+    <rect x="686" y="116" width="182" height="10" fill="#f5f3ff"/>
+    <text x="777" y="118" text-anchor="middle" fill="#6d28d9" font-family="Segoe UI, Inter, Arial" font-size="10.5" font-weight="700">4. RERANK &amp; GATE</text>
+    <text x="777" y="145" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial" font-size="13.5" font-weight="700">Cross-Encoder</text>
+    <text x="777" y="164" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial" font-size="11">BGE-Reranker-v2-M3</text>
+    <text x="777" y="181" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial" font-size="11">+ Injection Guard</text>
+    <text x="777" y="201" text-anchor="middle" fill="#6d28d9" font-family="Segoe UI, Inter, Arial" font-size="11" font-weight="700">Confidence &gt;= 0.36?</text>
+  </g>
+
+  <!-- Arrow 4 -> 5A (YES) -->
+  <line x1="868" y1="150" x2="904" y2="150" stroke="#059669" stroke-width="1.9" marker-end="url(#arrowGreen)"/>
+  <text x="886" y="141" text-anchor="middle" fill="#059669" font-family="Segoe UI, Inter, Arial" font-size="10" font-weight="800">YES</text>
+
+  <!-- Step 5A: Grounded Answer -->
+  <g filter="url(#cardShadow)">
+    <rect x="910" y="104" width="134" height="92" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+    <text x="977" y="128" text-anchor="middle" fill="#047857" font-family="Segoe UI, Inter, Arial" font-size="10.5" font-weight="800">5A. GROUNDED</text>
+    <text x="977" y="151" text-anchor="middle" fill="#064e3b" font-family="Segoe UI, Inter, Arial" font-size="13.5" font-weight="700">Cited Answer</text>
+    <text x="977" y="172" text-anchor="middle" fill="#047857" font-family="Consolas, monospace" font-size="10.5">[Source: Doc § p.]</text>
+  </g>
+
+  <!-- Arrow 4 -> 5B (NO) -->
+  <line x1="777" y1="218" x2="777" y2="256" stroke="#dc2626" stroke-width="1.9" marker-end="url(#arrowRose)"/>
+  <text x="795" y="241" fill="#dc2626" font-family="Segoe UI, Inter, Arial" font-size="10" font-weight="800">NO</text>
+
+  <!-- Step 5B: Safe Refusal -->
+  <g filter="url(#cardShadow)">
+    <rect x="686" y="262" width="358" height="58" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="865" y="285" text-anchor="middle" fill="#b91c1c" font-family="Segoe UI, Inter, Arial" font-size="12" font-weight="800">5B. DETERMINISTIC SAFE REFUSAL (0% HALLUCINATION)</text>
+    <text x="865" y="304" text-anchor="middle" fill="#7f1d1d" font-family="Segoe UI, Inter, Arial" font-size="11">Blocks out-of-scope traps, fake statutory clauses &amp; prompt injections</text>
+  </g>
+
+  <!-- Bottom Bar: Observability & CI/CD -->
+  <rect x="36" y="344" width="494" height="72" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="36" y="344" width="5" height="72" rx="2.5" fill="#2563eb"/>
+  <text x="56" y="368" fill="#1e3a8a" font-family="Segoe UI, Inter, Arial" font-size="12" font-weight="800">OBSERVABILITY &amp; DEPLOYMENT</text>
+  <text x="56" y="387" fill="#334155" font-family="Segoe UI, Inter, Arial" font-size="11.5">Langfuse Spans · FastAPI Workbench · Docker Compose (API + Qdrant)</text>
+  <text x="56" y="404" fill="#64748b" font-family="Segoe UI, Inter, Arial" font-size="10.8">Kubernetes Deployment, Service &amp; HPA manifests with liveness/readiness probes</text>
+
+  <rect x="548" y="344" width="496" height="72" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="548" y="344" width="5" height="72" rx="2.5" fill="#059669"/>
+  <text x="568" y="368" fill="#065f46" font-family="Segoe UI, Inter, Arial" font-size="12" font-weight="800">AUTOMATED CI/CD QUALITY GATE (GITHUB ACTIONS)</text>
+  <text x="568" y="387" fill="#334155" font-family="Segoe UI, Inter, Arial" font-size="11.5">60-Query Golden Benchmark (25 AR · 25 EN · 10 Adversarial) + RAGAS Adapter</text>
+  <text x="568" y="404" fill="#64748b" font-family="Segoe UI, Inter, Arial" font-size="10.8">Blocks PRs on Recall, Arabic Parity, Faithfulness, Refusal, or p95 regressions</text>
+</svg>

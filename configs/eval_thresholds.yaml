@@ -1,0 +1,26 @@
+# Automated CI/CD Evaluation Regression Quality Gates
+# The CI pipeline fails if the production architecture (`hybrid_rerank_gated`)
+# falls below any of these thresholds on the 60-question Bilingual Golden Set.
+
+target_strategy: hybrid_rerank_gated
+
+thresholds:
+  min_recall_at_5: 0.90
+  min_mrr_at_5: 0.78
+  min_context_precision: 0.75
+  min_faithfulness: 0.90
+  min_citation_accuracy: 0.85
+  min_refusal_accuracy: 0.85
+  max_hallucination_rate: 0.10
+  max_false_refusal_rate: 0.08
+  max_p95_latency_ms: 250.0
+
+  # Per-language parity guards (prevent Arabic quality regression!)
+  min_arabic_recall_at_5: 0.88
+  min_english_recall_at_5: 0.90
+  min_arabic_faithfulness: 0.88
+
+  # Required uplift over Naive Vector baseline (rank-aware + safety)
+  min_mrr_uplift_vs_naive: 0.08
+  min_faithfulness_uplift_vs_naive: 0.15
+  min_refusal_uplift_vs_naive: 0.80

@@ -1,0 +1,182 @@
+{
+  "generated_at_utc": "2026-12-14T12:07:32Z",
+  "eval_mode": "offline (local/local/local)",
+  "corpus_chunks": 60,
+  "dataset_size": 60,
+  "strategies": {
+    "naive_vector": {
+      "strategy": "naive_vector",
+      "total_questions": 60,
+      "answerable_questions": 50,
+      "unanswerable_questions": 10,
+      "recall_at_5": 0.96,
+      "hit_rate_at_3": 0.92,
+      "mrr_at_5": 0.8757,
+      "context_precision": 0.8607,
+      "faithfulness": 0.7608,
+      "citation_accuracy": 0.9,
+      "keyword_coverage": 0.8933,
+      "refusal_accuracy": 0.0,
+      "false_refusal_rate": 0.0,
+      "hallucination_rate": 0.2,
+      "p50_latency_ms": 0.74,
+      "p95_latency_ms": 0.92,
+      "arabic_recall_at_5": 0.92,
+      "english_recall_at_5": 1.0,
+      "arabic_faithfulness": 0.6936,
+      "english_faithfulness": 0.828
+    },
+    "hybrid_rrf": {
+      "strategy": "hybrid_rrf",
+      "total_questions": 60,
+      "answerable_questions": 50,
+      "unanswerable_questions": 10,
+      "recall_at_5": 1.0,
+      "hit_rate_at_3": 1.0,
+      "mrr_at_5": 0.9867,
+      "context_precision": 0.9733,
+      "faithfulness": 0.8143,
+      "citation_accuracy": 0.98,
+      "keyword_coverage": 0.9733,
+      "refusal_accuracy": 0.0,
+      "false_refusal_rate": 0.0,
+      "hallucination_rate": 0.1667,
+      "p50_latency_ms": 1.45,
+      "p95_latency_ms": 1.89,
+      "arabic_recall_at_5": 1.0,
+      "english_recall_at_5": 1.0,
+      "arabic_faithfulness": 0.8003,
+      "english_faithfulness": 0.8283
+    },
+    "hybrid_rerank_gated": {
+      "strategy": "hybrid_rerank_gated",
+      "total_questions": 60,
+      "answerable_questions": 50,
+      "unanswerable_questions": 10,
+      "recall_at_5": 1.0,
+      "hit_rate_at_3": 1.0,
+      "mrr_at_5": 0.99,
+      "context_precision": 0.9817,
+      "faithfulness": 0.992,
+      "citation_accuracy": 1.0,
+      "keyword_coverage": 0.9933,
+      "refusal_accuracy": 1.0,
+      "false_refusal_rate": 0.0,
+      "hallucination_rate": 0.0,
+      "p50_latency_ms": 7.52,
+      "p95_latency_ms": 10.0,
+      "arabic_recall_at_5": 1.0,
+      "english_recall_at_5": 1.0,
+      "arabic_faithfulness": 0.9905,
+      "english_faithfulness": 0.9934
+    }
+  },
+  "ci_gate_passed": true,
+  "ci_gate_checks": [
+    {
+      "metric": "recall_at_5",
+      "actual": 1.0,
+      "threshold": 0.9,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "metric": "mrr_at_5",
+      "actual": 0.99,
+      "threshold": 0.78,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "metric": "context_precision",
+      "actual": 0.9817,
+      "threshold": 0.75,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "metric": "faithfulness",
+      "actual": 0.992,
+      "threshold": 0.9,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "metric": "citation_accuracy",
+      "actual": 1.0,
+      "threshold": 0.85,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "metric": "refusal_accuracy",
+      "actual": 1.0,
+      "threshold": 0.85,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "metric": "hallucination_rate",
+      "actual": 0.0,
+      "threshold": 0.1,
+      "operator": "<=",
+      "passed": true
+    },
+    {
+      "metric": "false_refusal_rate",
+      "actual": 0.0,
+      "threshold": 0.08,
+      "operator": "<=",
+      "passed": true
+    },
+    {
+      "metric": "p95_latency_ms",
+      "actual": 10.0,
+      "threshold": 250.0,
+      "operator": "<=",
+      "passed": true
+    },
+    {
+      "metric": "arabic_recall_at_5",
+      "actual": 1.0,
+      "threshold": 0.88,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "metric": "english_recall_at_5",
+      "actual": 1.0,
+      "threshold": 0.9,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "metric": "arabic_faithfulness",
+      "actual": 0.9905,
+      "threshold": 0.88,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "metric": "mrr_uplift_vs_naive",
+      "actual": 0.1143,
+      "threshold": 0.08,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "metric": "faithfulness_uplift_vs_naive",
+      "actual": 0.2312,
+      "threshold": 0.15,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "metric": "refusal_uplift_vs_naive",
+      "actual": 1.0,
+      "threshold": 0.8,
+      "operator": ">=",
+      "passed": true
+    }
+  ]
+}

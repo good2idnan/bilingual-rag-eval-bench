@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 450" width="1020" height="450">
+  <rect width="1020" height="450" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="40" y="42" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="800">Bilingual RAG Architecture Benchmark (60 Queries: 25 AR · 25 EN · 10 Adversarial)</text>
+  <text x="40" y="64" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">Public Corpus: Saudi PDPL · UAE PDPL · Qatar PDPPL · SDAIA · EU/UK GDPR · US HIPAA</text>
+  <rect x="40" y="78" width="12" height="12" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="58" y="88" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">1. Naive Vector RAG</text>
+  <rect x="215" y="78" width="12" height="12" rx="3" fill="#2563eb"/>
+  <text x="233" y="88" fill="#1e3a8a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">2. Hybrid (Dense + Arabic BM25 RRF)</text>
+  <rect x="495" y="78" width="12" height="12" rx="3" fill="#059669"/>
+  <text x="513" y="88" fill="#065f46" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700">3. Hybrid + Reranker + Refusal Gate (Production)</text>
+  <line x1="72" y1="360.0" x2="982" y2="360.0" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="60" y="364.0" text-anchor="end" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">0%</text>
+  <line x1="72" y1="297.5" x2="982" y2="297.5" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="60" y="301.5" text-anchor="end" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">25%</text>
+  <line x1="72" y1="235.0" x2="982" y2="235.0" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="60" y="239.0" text-anchor="end" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">50%</text>
+  <line x1="72" y1="172.5" x2="982" y2="172.5" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="60" y="176.5" text-anchor="end" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">75%</text>
+  <line x1="72" y1="110.0" x2="982" y2="110.0" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="60" y="114.0" text-anchor="end" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">100%</text>
+  <rect x="91.8" y="130.0" width="32" height="230.0" rx="4" fill="#cbd5e1"/>
+  <text x="107.8" y="124.0" text-anchor="middle" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">92%</text>
+  <rect x="131.8" y="110.0" width="32" height="250.0" rx="4" fill="#2563eb"/>
+  <text x="147.8" y="104.0" text-anchor="middle" fill="#1e40af" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">100%</text>
+  <rect x="171.8" y="110.0" width="32" height="250.0" rx="4" fill="#059669"/>
+  <text x="187.8" y="104.0" text-anchor="middle" fill="#065f46" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700">100%</text>
+  <text x="147.8" y="384.0" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700">Arabic Recall@5</text>
+  <rect x="243.5" y="141.1" width="32" height="218.9" rx="4" fill="#cbd5e1"/>
+  <text x="259.5" y="135.1" text-anchor="middle" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">88%</text>
+  <rect x="283.5" y="113.3" width="32" height="246.7" rx="4" fill="#2563eb"/>
+  <text x="299.5" y="107.3" text-anchor="middle" fill="#1e40af" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">99%</text>
+  <rect x="323.5" y="112.5" width="32" height="247.5" rx="4" fill="#059669"/>
+  <text x="339.5" y="106.5" text-anchor="middle" fill="#065f46" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700">99%</text>
+  <text x="299.5" y="384.0" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700">MRR@5 (x100)</text>
+  <rect x="395.2" y="144.8" width="32" height="215.2" rx="4" fill="#cbd5e1"/>
+  <text x="411.2" y="138.8" text-anchor="middle" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">86%</text>
+  <rect x="435.2" y="116.7" width="32" height="243.3" rx="4" fill="#2563eb"/>
+  <text x="451.2" y="110.7" text-anchor="middle" fill="#1e40af" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">97%</text>
+  <rect x="475.2" y="114.6" width="32" height="245.4" rx="4" fill="#059669"/>
+  <text x="491.2" y="108.6" text-anchor="middle" fill="#065f46" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700">98%</text>
+  <text x="451.2" y="384.0" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700">Context Prec.</text>
+  <rect x="546.8" y="186.6" width="32" height="173.4" rx="4" fill="#cbd5e1"/>
+  <text x="562.8" y="180.6" text-anchor="middle" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">69%</text>
+  <rect x="586.8" y="159.9" width="32" height="200.1" rx="4" fill="#2563eb"/>
+  <text x="602.8" y="153.9" text-anchor="middle" fill="#1e40af" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">80%</text>
+  <rect x="626.8" y="112.4" width="32" height="247.6" rx="4" fill="#059669"/>
+  <text x="642.8" y="106.4" text-anchor="middle" fill="#065f46" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700">99%</text>
+  <text x="602.8" y="384.0" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700">AR Faithfulness</text>
+  <rect x="698.5" y="357.0" width="32" height="3.0" rx="4" fill="#cbd5e1"/>
+  <text x="714.5" y="351.0" text-anchor="middle" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">0%</text>
+  <rect x="738.5" y="357.0" width="32" height="3.0" rx="4" fill="#2563eb"/>
+  <text x="754.5" y="351.0" text-anchor="middle" fill="#1e40af" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">0%</text>
+  <rect x="778.5" y="110.0" width="32" height="250.0" rx="4" fill="#059669"/>
+  <text x="794.5" y="104.0" text-anchor="middle" fill="#065f46" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700">100%</text>
+  <text x="754.5" y="384.0" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700">Refusal Acc.</text>
+  <rect x="850.2" y="160.0" width="32" height="200.0" rx="4" fill="#cbd5e1"/>
+  <text x="866.2" y="154.0" text-anchor="middle" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">80%</text>
+  <rect x="890.2" y="151.7" width="32" height="208.3" rx="4" fill="#2563eb"/>
+  <text x="906.2" y="145.7" text-anchor="middle" fill="#1e40af" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600">83%</text>
+  <rect x="930.2" y="110.0" width="32" height="250.0" rx="4" fill="#059669"/>
+  <text x="946.2" y="104.0" text-anchor="middle" fill="#065f46" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700">100%</text>
+  <text x="906.2" y="384.0" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700">Safety (1-Halluc.)</text>
+  <line x1="40" y1="404" x2="980" y2="404" stroke="#f1f5f9" stroke-width="1.2"/>
+  <text x="40" y="428" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">Offline CI p95 Latency: Naive 0.9ms | Hybrid 1.9ms | Production Gated 10.0ms</text>
+  <text x="980" y="428" text-anchor="end" fill="#059669" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="800">CI Quality Gate: 15/15 PASSED</text>
+</svg>
