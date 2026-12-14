@@ -129,10 +129,3 @@ Kubernetes production manifests (`Deployment`, `Service`, `HPA`) are included in
 ## Privacy Notice
 
 All indexed passages in `data/corpus/regulatory_corpus.jsonl` are **100% public regulatory summaries** (Saudi PDPL, UAE PDPL, Qatar PDPPL, SDAIA AI Ethics, EU/UK GDPR, US HIPAA) created strictly for benchmarking. No private or proprietary data is included.
-
----
-
-## Author
-
-**Muhammad Idnan** — Senior AI Engineer  
-[LinkedIn](https://www.linkedin.com/in/midnan) · [GitHub](https://github.com/good2idnan) · [Cloakix (Open-Source PII Engine)](https://github.com/good2idnan/cloakix)
