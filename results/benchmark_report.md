@@ -1,6 +1,6 @@
 # Bilingual RAG Evaluation Benchmark Report
 
-- **Generated (UTC):** `2026-12-14T12:07:32Z`
+- **Generated (UTC):** `2026-12-14T12:36:21Z`
 - **Evaluation Mode:** `offline (local/local/local)`
 - **Indexed Regulatory Corpus:** `60` bilingual chunks (Saudi PDPL, UAE PDPL, Qatar PDPPL, SDAIA AI Ethics, EU/UK GDPR, US HIPAA)
 - **Golden Test Set:** `60` queries (25 Arabic, 25 English, 10 Adversarial)
@@ -22,8 +22,8 @@
 | **Adversarial Refusal Accuracy** | 0.0% | 0.0% | **100.0%** | **+100.0 pp** |
 | **False Refusal Rate *(lower is better)*** | 0.0% | 0.0% | **0.0%** | +0.0 pp |
 | **Hallucination Rate *(lower is better)*** | 20.0% | 16.7% | **0.0%** | **-20.0 pp** |
-| **p50 Latency (ms)** | 0.74 ms | 1.45 ms | **7.52 ms** | +6.78 ms |
-| **p95 Latency (ms)** | 0.92 ms | 1.89 ms | **10.00 ms** | +9.08 ms |
+| **p50 Latency (ms)** | 0.65 ms | 1.30 ms | **5.39 ms** | +4.74 ms |
+| **p95 Latency (ms)** | 1.27 ms | 1.98 ms | **6.68 ms** | +5.41 ms |
 
 ## CI Regression Gate Assertions
 
@@ -37,7 +37,7 @@
 | `refusal_accuracy` | `1.0` | `>= 0.85` | **PASS** |
 | `hallucination_rate` | `0.0` | `<= 0.1` | **PASS** |
 | `false_refusal_rate` | `0.0` | `<= 0.08` | **PASS** |
-| `p95_latency_ms` | `10.0` | `<= 250.0` | **PASS** |
+| `p95_latency_ms` | `6.68` | `<= 250.0` | **PASS** |
 | `arabic_recall_at_5` | `1.0` | `>= 0.88` | **PASS** |
 | `english_recall_at_5` | `1.0` | `>= 0.9` | **PASS** |
 | `arabic_faithfulness` | `0.9905` | `>= 0.88` | **PASS** |

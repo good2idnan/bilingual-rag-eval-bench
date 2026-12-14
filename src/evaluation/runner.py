@@ -230,7 +230,7 @@ def render_markdown_report(report: BenchmarkReport) -> str:
 
 
 def render_benchmark_svg(report: BenchmarkReport) -> str:
-    """Generate a clean, publication-ready white-background SVG chart from measured data."""
+    """Generate a minimalist, publication-grade white-background SVG chart."""
     s1 = report.strategies["naive_vector"]
     s2 = report.strategies["hybrid_rrf"]
     s3 = report.strategies["hybrid_rerank_gated"]
@@ -249,83 +249,80 @@ def render_benchmark_svg(report: BenchmarkReport) -> str:
         ),
     ]
 
-    width, height = 1020, 450
-    chart_left, chart_top, chart_w, chart_h = 72, 110, 910, 250
-    colors = ("#cbd5e1", "#2563eb", "#059669")
-    font = 'font-family="Segoe UI, Inter, Arial, sans-serif"'
+    width, height = 980, 390
+    chart_left, chart_top, chart_w, chart_h = 64, 96, 882, 215
+    colors = ("#d4d4d8", "#60a5fa", "#0f766e")
+    font = 'font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif"'
+    mono = 'font-family="Consolas, Menlo, monospace"'
 
     svg_parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">',
-        f'  <rect width="{width}" height="{height}" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>',
-        f'  <text x="40" y="42" fill="#0f172a" {font} font-size="20" font-weight="800">'
-        "Bilingual RAG Architecture Benchmark (60 Queries: 25 AR · 25 EN · 10 Adversarial)</text>",
-        f'  <text x="40" y="64" fill="#64748b" {font} font-size="12.5">'
-        "Public Corpus: Saudi PDPL · UAE PDPL · Qatar PDPPL · SDAIA · EU/UK GDPR · US HIPAA</text>",
-        '  <rect x="40" y="78" width="12" height="12" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.8"/>',
-        f'  <text x="58" y="88" fill="#475569" {font} font-size="12" font-weight="600">1. Naive Vector RAG</text>',
-        '  <rect x="215" y="78" width="12" height="12" rx="3" fill="#2563eb"/>',
-        f'  <text x="233" y="88" fill="#1e3a8a" {font} font-size="12" font-weight="600">'
-        "2. Hybrid (Dense + Arabic BM25 RRF)</text>",
-        '  <rect x="495" y="78" width="12" height="12" rx="3" fill="#059669"/>',
-        f'  <text x="513" y="88" fill="#065f46" {font} font-size="12" font-weight="700">'
-        "3. Hybrid + Reranker + Refusal Gate (Production)</text>",
+        f'  <rect width="{width}" height="{height}" rx="8" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>',
+        f'  <text x="36" y="36" fill="#18181b" {font} font-size="15.5" font-weight="700">'
+        "3-Way Architecture Benchmark (60 Queries: 25 AR · 25 EN · 10 Adversarial)</text>",
+        '  <rect x="36" y="54" width="10" height="10" rx="2" fill="#d4d4d8"/>',
+        f'  <text x="52" y="63" fill="#52525b" {font} font-size="11.5">Naive Vector</text>',
+        '  <rect x="150" y="54" width="10" height="10" rx="2" fill="#60a5fa"/>',
+        f'  <text x="166" y="63" fill="#52525b" {font} font-size="11.5">Hybrid (Dense + AR BM25 RRF)</text>',
+        '  <rect x="366" y="54" width="10" height="10" rx="2" fill="#0f766e"/>',
+        f'  <text x="382" y="63" fill="#18181b" {font} font-size="11.5" font-weight="600">'
+        "Hybrid + Reranker + Refusal Gate</text>",
     ]
 
     for pct_val in (0, 25, 50, 75, 100):
         y = chart_top + chart_h - (pct_val / 100.0) * chart_h
-        stroke = "#cbd5e1" if pct_val == 0 else "#e2e8f0"
-        dash = "" if pct_val == 0 else 'stroke-dasharray="4 4" '
+        stroke = "#d4d4d8" if pct_val == 0 else "#f4f4f5"
         svg_parts.append(
             f'  <line x1="{chart_left}" y1="{y:.1f}" x2="{chart_left + chart_w}" y2="{y:.1f}" '
-            f'stroke="{stroke}" {dash}stroke-width="1"/>'
+            f'stroke="{stroke}" stroke-width="1"/>'
         )
         svg_parts.append(
-            f'  <text x="{chart_left - 12}" y="{y + 4:.1f}" text-anchor="end" '
-            f'fill="#64748b" {font} font-size="11">{pct_val}%</text>'
+            f'  <text x="{chart_left - 10}" y="{y + 3.5:.1f}" text-anchor="end" '
+            f'fill="#71717a" {mono} font-size="10.5">{pct_val}%</text>'
         )
 
     group_width = chart_w / len(groups)
-    bar_w = 32
-    gap = 8
+    bar_w = 28
+    gap = 6
 
     for g_idx, (label, v1, v2, v3) in enumerate(groups):
         gx = chart_left + g_idx * group_width + (group_width - (3 * bar_w + 2 * gap)) / 2
         for b_idx, val in enumerate((v1, v2, v3)):
             bx = gx + b_idx * (bar_w + gap)
-            bh = max(3.0, (val / 100.0) * chart_h)
+            bh = max(2.0, (val / 100.0) * chart_h)
             by = chart_top + chart_h - bh
             svg_parts.append(
                 f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w}" '
-                f'height="{bh:.1f}" rx="4" fill="{colors[b_idx]}"/>'
+                f'height="{bh:.1f}" rx="3" fill="{colors[b_idx]}"/>'
             )
-            label_color = "#065f46" if b_idx == 2 else ("#1e40af" if b_idx == 1 else "#475569")
-            weight = "700" if b_idx == 2 else "600"
+            label_color = "#0f766e" if b_idx == 2 else "#71717a"
+            weight = "700" if b_idx == 2 else "400"
             svg_parts.append(
                 f'  <text x="{bx + bar_w / 2:.1f}" y="{by - 6:.1f}" text-anchor="middle" '
-                f'fill="{label_color}" {font} font-size="10.5" font-weight="{weight}">{val:.0f}%</text>'
+                f'fill="{label_color}" {mono} font-size="10" font-weight="{weight}">{val:.0f}%</text>'
             )
 
         cx = chart_left + g_idx * group_width + group_width / 2
         svg_parts.append(
-            f'  <text x="{cx:.1f}" y="{chart_top + chart_h + 24:.1f}" text-anchor="middle" '
-            f'fill="#0f172a" {font} font-size="12" font-weight="700">{label}</text>'
+            f'  <text x="{cx:.1f}" y="{chart_top + chart_h + 22:.1f}" text-anchor="middle" '
+            f'fill="#27272a" {font} font-size="11.5" font-weight="600">{label}</text>'
         )
 
     gate_str = "15/15 PASSED" if report.ci_gate_passed else "FAILED"
-    gate_color = "#059669" if report.ci_gate_passed else "#dc2626"
+    gate_color = "#0f766e" if report.ci_gate_passed else "#b91c1c"
     footer_text = (
-        f"Offline CI p95 Latency: Naive {s1.p95_latency_ms:.1f}ms | Hybrid {s2.p95_latency_ms:.1f}ms | "
-        f"Production Gated {s3.p95_latency_ms:.1f}ms"
+        f"Offline CI p95 latency: Naive {s1.p95_latency_ms:.1f}ms · "
+        f"Hybrid {s2.p95_latency_ms:.1f}ms · Gated {s3.p95_latency_ms:.1f}ms"
     )
     svg_parts.append(
-        f'  <line x1="40" y1="{height - 46}" x2="{width - 40}" y2="{height - 46}" stroke="#f1f5f9" stroke-width="1.2"/>'
+        f'  <line x1="36" y1="{height - 38}" x2="{width - 36}" y2="{height - 38}" stroke="#f4f4f5" stroke-width="1"/>'
     )
     svg_parts.append(
-        f'  <text x="40" y="{height - 22}" fill="#64748b" {font} font-size="11.5">{footer_text}</text>'
+        f'  <text x="36" y="{height - 16}" fill="#71717a" {mono} font-size="10.5">{footer_text}</text>'
     )
     svg_parts.append(
-        f'  <text x="{width - 40}" y="{height - 22}" text-anchor="end" fill="{gate_color}" '
-        f'{font} font-size="11.5" font-weight="800">CI Quality Gate: {gate_str}</text>'
+        f'  <text x="{width - 36}" y="{height - 16}" text-anchor="end" fill="{gate_color}" '
+        f'{mono} font-size="10.5" font-weight="700">CI GATE: {gate_str}</text>'
     )
     svg_parts.append("</svg>")
     return "\n".join(svg_parts) + "\n"
