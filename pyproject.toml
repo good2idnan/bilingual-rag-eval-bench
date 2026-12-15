@@ -39,6 +39,7 @@ dependencies = [
     "rich>=13.7.0",
     "httpx>=0.27.0",
     "python-dotenv>=1.0.1",
+    "cloakix @ https://github.com/good2idnan/cloakix/archive/refs/heads/main.zip",
 ]
 
 [project.optional-dependencies]
@@ -49,7 +50,6 @@ full = [
     "datasets>=2.20.0",
     "langfuse>=2.50.0",
     "openai>=1.40.0",
-    "cloakix>=0.1.2",
 ]
 dev = [
     "pytest>=8.0.0",

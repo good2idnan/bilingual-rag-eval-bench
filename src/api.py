@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse
 from src.config import PROJECT_ROOT, get_settings
 from src.evaluation.runner import ALL_STRATEGIES, run_benchmark
 from src.ingestion import chunk_text_structure_aware
+from src.pii_guard import CLOAKIX_VERSION
 from src.pipeline import BilingualRAGPipeline
 from src.schemas import BenchmarkReport, IngestRequest, QueryRequest, QueryResponse, StrategyName
 
@@ -41,6 +42,7 @@ def health() -> Dict[str, object]:
         "backend": settings.rag_backend,
         "indexed_chunks": len(pipeline.chunks),
         "pii_engine": pipeline.pii_guard.engine_name,
+        "cloakix_version": CLOAKIX_VERSION or None,
         "langfuse_active": pipeline.tracer.langfuse_active,
     }
 

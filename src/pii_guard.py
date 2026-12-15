@@ -12,12 +12,15 @@ from typing import List, Tuple
 from src.arabic_nlp import normalize_arabic_indic_digits
 
 try:
+    import cloakix  # type: ignore
     from cloakix import Masker as CloakixMasker  # type: ignore
 
     CLOAKIX_AVAILABLE = True
+    CLOAKIX_VERSION = getattr(cloakix, "__version__", "unknown")
 except ImportError:
     CloakixMasker = None
     CLOAKIX_AVAILABLE = False
+    CLOAKIX_VERSION = ""
 
 
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
@@ -59,7 +62,15 @@ class PIIGuardrail:
     """Bilingual on-premise PII/PHI scrubber for RAG query sanitization."""
 
     def __init__(self, prefer_cloakix: bool = True) -> None:
-        self._cloakix = CloakixMasker() if (prefer_cloakix and CLOAKIX_AVAILABLE) else None
+        if prefer_cloakix and CLOAKIX_AVAILABLE and CloakixMasker is not None:
+            self._cloakix = CloakixMasker(
+                languages=("ar", "en"),
+                regions=("gcc", "eg"),
+                domains=("healthcare",),
+                ner=False,
+            )
+        else:
+            self._cloakix = None
 
     @property
     def engine_name(self) -> str:
@@ -69,9 +80,10 @@ class PIIGuardrail:
         """Redact sensitive identifiers and return (masked_text, entity_types, engine)."""
         if self._cloakix is not None:
             result = self._cloakix.mask(text)
-            masked_text = getattr(result, "masked_text", str(result))
-            entities = list({getattr(m, "entity_type", "PII") for m in getattr(result, "matches", [])})
-            return masked_text, sorted(entities), "cloakix"
+            masked_text = getattr(result, "text", str(result))
+            raw_entities = getattr(result, "entities", [])
+            entities = sorted({getattr(ent, "type", "PII") for ent in raw_entities})
+            return masked_text, entities, "cloakix"
 
         working = normalize_arabic_indic_digits(text)
         entities: List[str] = []

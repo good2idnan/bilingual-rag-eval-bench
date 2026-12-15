@@ -1,6 +1,6 @@
-"""Unit tests for on-premise bilingual PII/PHI privacy guardrail."""
+"""Unit tests for on-premise bilingual PII/PHI privacy guardrail (Cloakix + fallback)."""
 
-from src.pii_guard import PIIGuardrail, _iban_mod97_valid, _luhn_valid
+from src.pii_guard import CLOAKIX_AVAILABLE, PIIGuardrail, _iban_mod97_valid, _luhn_valid
 
 
 def test_luhn_and_iban_validators() -> None:
@@ -10,7 +10,31 @@ def test_luhn_and_iban_validators() -> None:
     assert _iban_mod97_valid("SA0080000000608010167519") is False
 
 
-def test_pii_guardrail_masks_gcc_and_global_identifiers() -> None:
+def test_cloakix_default_engine_masks_bilingual_pii() -> None:
+    assert CLOAKIX_AVAILABLE is True
+    guard = PIIGuardrail(prefer_cloakix=True)
+    assert guard.engine_name == "cloakix"
+
+    ar_sample = "المريض للدكتور خالد العتيبي رقم الهوية ١٠٤٨٢٩٣٨٤٧ ورقم الملف ٩٩١٢٠"
+    ar_masked, ar_entities, ar_engine = guard.mask(ar_sample)
+    assert ar_engine == "cloakix"
+    assert "خالد" not in ar_masked
+    assert "١٠٤٨٢٩٣٨٤٧" not in ar_masked
+    assert {"PERSON", "NATIONAL_ID", "MRN"}.issubset(set(ar_entities))
+
+    en_sample = (
+        "Patient ID 1048293847, phone +966594735306, email patient@example.com, "
+        "IBAN SA0380000000608010167519 asking about GDPR Article 33."
+    )
+    en_masked, en_entities, en_engine = guard.mask(en_sample)
+    assert en_engine == "cloakix"
+    assert "1048293847" not in en_masked
+    assert "SA0380000000608010167519" not in en_masked
+    assert "GDPR Article 33" in en_masked
+    assert {"NATIONAL_ID", "PHONE", "EMAIL", "IBAN"}.issubset(set(en_entities))
+
+
+def test_pii_guardrail_fallback_masks_gcc_and_global_identifiers() -> None:
     guard = PIIGuardrail(prefer_cloakix=False)
     sample = (
         "Patient Saudi ID 1048293847, phone +966594735306, email patient@example.com, "
@@ -27,7 +51,7 @@ def test_pii_guardrail_masks_gcc_and_global_identifiers() -> None:
     assert engine == "builtin_pdpl_gdpr_guard"
 
 
-def test_pii_guardrail_masks_arabic_indic_digits() -> None:
+def test_pii_guardrail_fallback_masks_arabic_indic_digits() -> None:
     guard = PIIGuardrail(prefer_cloakix=False)
     masked, entities, _ = guard.mask("رقم الهوية ١٠٤٨٢٩٣٨٤٧ ورقم الملف ٩٩١٢٠")
     assert "SAUDI_NATIONAL_ID" in entities

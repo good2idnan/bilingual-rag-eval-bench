@@ -31,15 +31,15 @@ Measured across **60 public queries** (`data/golden_dataset.jsonl`: 25 Arabic, 2
 
 | Metric | Naive Vector | Hybrid (Dense + AR BM25) | Hybrid + Reranker + Gate | Delta |
 |---|---:|---:|---:|---:|
-| Arabic Recall@5 | 92.0% | 100.0% | **100.0%** | +8.0 pp |
-| Overall Recall@5 | 96.0% | 100.0% | **100.0%** | +4.0 pp |
-| MRR@5 | 0.876 | 0.987 | **0.990** | +0.114 |
-| Context Precision | 86.1% | 97.3% | **98.2%** | +12.1 pp |
-| Arabic Faithfulness | 69.4% | 80.0% | **99.1%** | +29.7 pp |
-| Citation Accuracy | 90.0% | 98.0% | **100.0%** | +10.0 pp |
+| Arabic Recall@5 | 88.0% | 100.0% | **100.0%** | +12.0 pp |
+| Overall Recall@5 | 94.0% | 100.0% | **100.0%** | +6.0 pp |
+| MRR@5 | 0.866 | 0.987 | **0.990** | +0.124 |
+| Context Precision | 85.1% | 97.3% | **98.2%** | +13.1 pp |
+| Arabic Faithfulness | 66.6% | 80.0% | **99.1%** | +32.5 pp |
+| Citation Accuracy | 88.0% | 98.0% | **100.0%** | +12.0 pp |
 | Adversarial Refusal Accuracy | 0.0% | 0.0% | **100.0%** | +100.0 pp |
 | False Refusal Rate *(lower is better)* | 0.0% | 0.0% | **0.0%** | 0.0 pp |
-| Hallucination Rate *(lower is better)* | 20.0% | 16.7% | **0.0%** | -20.0 pp |
+| Hallucination Rate *(lower is better)* | 21.7% | 16.7% | **0.0%** | -21.7 pp |
 
 Default CI runs in deterministic **Offline Mode** (`$0` API cost, `<10s` per run) so every pull request is reproducible without credentials. Set `.env` variables below to run the same pipeline in **Full Neural Mode** (`Qdrant`, `BAAI/bge-m3`, `BAAI/bge-reranker-v2-m3`, `OpenAI`, `RAGAS`, `Langfuse`).
 
@@ -49,7 +49,7 @@ Default CI runs in deterministic **Offline Mode** (`$0` API cost, `<10s` per run
 
 ![Pipeline architecture](docs/architecture.svg)
 
-- **PII Guardrail (`src/pii_guard.py`):** Redacts Saudi National IDs/Iqamas, IBANs (ISO 7064 mod-97), credit cards (Luhn), MRNs, phones, emails, and SSNs on-premise before retrieval. Integrates directly with [Cloakix](https://github.com/good2idnan/cloakix) when installed.
+- **PII Guardrail (`src/pii_guard.py`):** Powered by [Cloakix](https://github.com/good2idnan/cloakix) by default (with a built-in zero-dependency fallback). Redacts Arabic/English person names, Saudi/GCC/Egypt national IDs, IBANs (ISO 7064 mod-97), credit cards (Luhn), MRNs, phones, and emails on-premise before retrieval.
 - **Arabic-First Hybrid Retrieval (`src/arabic_nlp.py`, `src/retrieval/`):** Normalizes Arabic script and numerals, runs dense + BM25 search, and fuses rankings via Reciprocal Rank Fusion (local or Qdrant native RRF).
 - **Reranking & Refusal Gate (`src/retrieval/reranker.py`, `src/pipeline.py`):** Re-scores candidate pairs, blocks prompt injections and low-confidence queries (`score < 0.36`), and enforces inline `[Source: Doc | Section | Page]` citations.
 - **CI Regression Gate (`src/evaluation/`, `configs/eval_thresholds.yaml`):** Fails builds on Recall@5, MRR@5, Arabic parity, Faithfulness, Refusal Accuracy, or p95 latency regressions.

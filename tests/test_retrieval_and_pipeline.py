@@ -55,6 +55,7 @@ def test_pii_is_redacted_before_retrieval(rag_pipeline: BilingualRAGPipeline) ->
     q = "Patient ID 1048293847 (+966594735306): What is GDPR Article 33 breach notification deadline?"
     resp = rag_pipeline.query(QueryRequest(query=q, strategy="hybrid_rerank_gated", mask_pii=True))
     assert "1048293847" not in resp.sanitized_query
-    assert "SAUDI_NATIONAL_ID" in resp.pii_entities_masked
+    assert resp.pii_engine == "cloakix"
+    assert {"NATIONAL_ID", "PHONE"}.issubset(set(resp.pii_entities_masked))
     assert resp.refused is False
     assert any(c.chunk_id in ("GDPR-EN-06", "CROSS-EN-01") for c in resp.citations[:2])
